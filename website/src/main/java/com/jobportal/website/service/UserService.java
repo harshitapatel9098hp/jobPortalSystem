@@ -1,29 +1,16 @@
 package com.jobportal.website.service;
+import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
+import com.jobportal.website.dto.UserDto;
 
-import com.jobportal.website.model.User;
-import com.jobportal.website.repository.UserRepository;
+public interface UserService {
+   List<UserDto> getAllUsers();
 
-import java.util.Optional;
+    UserDto getUserById(Long id);
 
-@Service
-public class UserService {
+    UserDto updateUser(Long id, UserDto userDto);
 
-    @Autowired
-    private UserRepository userRepository;
+    void deleteUser(Long id);
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
-
-    public User register(User user) {
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
-        return userRepository.save(user);
-    }
-
-    public Optional<User> findByEmail(String email) {
-        return userRepository.findByEmail(email);
-    }
+    UserDto getCurrentUser(String authHeader);
 }

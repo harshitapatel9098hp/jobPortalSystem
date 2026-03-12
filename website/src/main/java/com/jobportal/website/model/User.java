@@ -1,25 +1,24 @@
 package com.jobportal.website.model;
-
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import jakarta.persistence.*;
-import lombok.*;
 
 @Entity
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "users")
+@Builder 
 public class User {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+@Id
+@GeneratedValue(strategy = GenerationType.IDENTITY)
+private Long id;
 
-    private String name;
+private String name;
+private String email;
+private String password;
+private String role;
 
-    @Column(unique = true)
-    private String email;
-
-    private String password;
-
-    private String role; // ROLE_JOBSEEKER, ROLE_EMPLOYER, ROLE_ADMIN
 }

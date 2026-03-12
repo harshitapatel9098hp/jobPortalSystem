@@ -1,23 +1,26 @@
 package com.jobportal.website.model;
-
-
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import jakarta.persistence.*;
-import lombok.*;
-import java.time.LocalDateTime;
 
 @Entity
 @Data
-@NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "applications")
+@NoArgsConstructor
+@Builder
 public class Application {
 
-    @Id
+ @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long jobId;
     private Long userId;
-    private String status = "APPLIED";
-    private LocalDateTime appliedAt = LocalDateTime.now();
+
+    private Long jobId;
+
+    private String status;
+
+
 }

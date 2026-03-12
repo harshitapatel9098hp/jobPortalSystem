@@ -5,12 +5,12 @@ import org.springframework.http.*;
 import org.springframework.security.authentication.*;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import com.jobportal.website.dto.AuthRequest;
-import com.jobportal.website.model.AuthResponse;
+
+import com.jobportal.website.dto.LoginDto;
 import com.jobportal.website.model.User;
 import com.jobportal.website.repository.UserRepository;
 import com.jobportal.website.security.JWTUtil;
-import com.jobportal.website.security.UserDetailsServiceImpl;
+import com.jobportal.website.serviceimpl.UserDetailsServiceImpl;
 
 @RestController
 public class AuthController {
@@ -42,20 +42,29 @@ public class AuthController {
         userRepository.save(user);
         return ResponseEntity.ok("User registered successfully");
     }
+@PostMapping("/login")
+public ResponseEntity<?> loginUser(@RequestBody LoginDto loginDto) {
 
-    @PostMapping("/login")
-    public ResponseEntity<?> loginUser(@RequestBody AuthRequest authRequest) {
-        try {
-            var authToken = new UsernamePasswordAuthenticationToken(
-                    authRequest.getEmail(), authRequest.getPassword());
+    try {
 
-            var authentication = authenticationManager.authenticate(authToken);
-            UserDetails userDetails = (UserDetails) authentication.getPrincipal();
-            String token = jwtUtil.generateToken(userDetails);
+        var authToken = new UsernamePasswordAuthenticationToken(
+                loginDto.getEmail(),
+                loginDto.getPassword());
 
-            return ResponseEntity.ok(new AuthResponse(token));
-        } catch (BadCredentialsException e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid Credentials");
-        }
+        var authentication = authenticationManager.authenticate(authToken);
+
+        UserDetails userDetails = (UserDetails) authentication.getPrincipal();
+
+       String token = jwtUtil.generateToken(userDetails.getUsername());
+
+        return ResponseEntity.ok(token);
+
+    } catch (BadCredentialsException e) {
+
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body("Invalid Credentials");
+
     }
+
+}
 }

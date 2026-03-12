@@ -1,33 +1,42 @@
 package com.jobportal.website.controller;
 
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-
-import com.jobportal.website.model.Application;
-import com.jobportal.website.service.ApplicationService;
-
 import java.util.List;
 
+import org.springframework.web.bind.annotation.*;
+
+import lombok.RequiredArgsConstructor;
+import com.jobportal.website.dto.ApplicationDto;
+import com.jobportal.website.service.ApplicationService;
 @RestController
-@RequestMapping("/api/applications")
+@RequestMapping("/applications")
+@RequiredArgsConstructor
 public class ApplicationController {
 
-    @Autowired
-    private ApplicationService applicationService;
+    private final ApplicationService applicationService;
 
-    @PostMapping
-    public Application apply(@RequestBody Application application) {
-        return applicationService.apply(application);
+    // Apply for a Job
+    @PostMapping("/apply")
+    public ApplicationDto applyJob(@RequestBody ApplicationDto dto) {
+
+        return applicationService.applyJob(dto);
+
     }
 
+    // Get All Applications
+    @GetMapping
+    public List<ApplicationDto> getAllApplications() {
+
+        return applicationService.getAllApplications();
+
+    }
+
+    // Get Applications by User
     @GetMapping("/user/{userId}")
-    public List<Application> getUserApplications(@PathVariable Long userId) {
+    public List<ApplicationDto> getApplicationsByUser(@PathVariable Long userId) {
+
         return applicationService.getApplicationsByUser(userId);
+
     }
 
-    @GetMapping("/job/{jobId}")
-    public List<Application> getJobApplications(@PathVariable Long jobId) {
-        return applicationService.getApplicationsByJob(jobId);
-    }
 }

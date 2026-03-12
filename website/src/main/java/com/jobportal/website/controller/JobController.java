@@ -4,7 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.jobportal.website.model.Job;
+import com.jobportal.website.dto.JobDto;
 import com.jobportal.website.service.JobService;
 
 import java.util.List;
@@ -17,32 +17,36 @@ public class JobController {
     private JobService jobService;
 
     // Add a new job
-    @PostMapping
-    public ResponseEntity<Job> addJob(@RequestBody Job job) {
-        Job savedJob = jobService.addJob(job);
-        return ResponseEntity.ok(savedJob);
-    }
+  @PostMapping("/add")
+public JobDto addJob(@RequestBody JobDto jobDto) {
+
+    return jobService.addJob(jobDto);
+
+}
 
     // Get all jobs
-    @GetMapping
-    public ResponseEntity<List<Job>> getAllJobs() {
-        List<Job> jobs = jobService.getAllJobs();
-        return ResponseEntity.ok(jobs);
-    }
+   @GetMapping("/jobs")
+public List<JobDto> getAllJobs() {
+
+    return jobService.getAllJobs();
+
+}
 
     // Get job by ID
     @GetMapping("/{id}")
-    public ResponseEntity<Job> getJobById(@PathVariable Long id) {
-        Job job = jobService.getJobById(id);
-        return ResponseEntity.ok(job);
-    }
+public JobDto getJobById(@PathVariable Long id) {
+
+    return jobService.getJobById(id);
+
+}
 
     // Update job
-    @PutMapping("/{id}")
-    public ResponseEntity<Job> updateJob(@PathVariable Long id, @RequestBody Job job) {
-        Job updatedJob = jobService.updateJob(id, job);
-        return ResponseEntity.ok(updatedJob);
-    }
+   @PutMapping("/{id}")
+public JobDto updateJob(@PathVariable Long id, @RequestBody JobDto jobDto) {
+
+    return jobService.updateJob(id, jobDto);
+
+}
 
     // Delete job
     @DeleteMapping("/{id}")
@@ -52,10 +56,11 @@ public class JobController {
     }
 
     // Search jobs by title
-    @GetMapping("/search")
-    public ResponseEntity<List<Job>> searchJobs(@RequestParam String title) {
-        List<Job> jobs = jobService.searchJobs(title);
-        return ResponseEntity.ok(jobs);
-    }
+   @GetMapping("/search")
+public List<JobDto> searchJobs(@RequestParam String keyword) {
+
+    return jobService.searchJobs(keyword);
+
+}
 }
 
