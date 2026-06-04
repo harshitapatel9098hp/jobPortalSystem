@@ -2,13 +2,13 @@ package com.jobportal.website.service;
 
 import java.util.List;
 
-import com.jobportal.website.dto.ApplicationDto;
+import com.jobportal.website.model.Application;
 
 public interface ApplicationService {
 
-    ApplicationDto applyJob(ApplicationDto dto);
+    Application applyJob(Long userId, Long jobId);
 
-     List<ApplicationDto> getAllApplications();
+    List<Application> getApplicationsByUser(Long userId);
 
-    List<ApplicationDto> getApplicationsByUser(Long userId);
+    List<Application> getApplicationsByJob(Long jobId);
 }

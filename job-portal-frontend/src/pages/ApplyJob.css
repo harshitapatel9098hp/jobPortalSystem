@@ -1,0 +1,14 @@
+.apply-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f3f2ef;
+}
+
+.apply-card {
+  background: white;
+  padding: 40px;
+  width: 500px;
+  border-radius: 10px;
+}

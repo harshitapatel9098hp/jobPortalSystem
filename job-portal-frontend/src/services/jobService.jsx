@@ -1,67 +1,45 @@
 import API from "./api";
 
-/* ===========================
-   GET ALL JOBS
-=========================== */
+// Get All Jobs
 export const getAllJobs = async () => {
   try {
     const response = await API.get("/jobs");
     return response.data;
   } catch (error) {
-    console.error("Error fetching jobs:", error);
+    console.log("Fetch Jobs Error:", error);
     throw error;
   }
 };
 
-/* ===========================
-   GET JOB BY ID
-=========================== */
-export const getJobById = async (id) => {
-  try {
-    const response = await API.get(`/jobs/${id}`);
-    return response.data;
-  } catch (error) {
-    console.error("Error fetching job:", error);
-    throw error;
-  }
-};
-
-/* ===========================
-   ADD JOB
-=========================== */
+// Add Job
 export const addJob = async (jobData) => {
   try {
-    const token = localStorage.getItem("token");
-
-    const response = await API.post("/jobs/add", jobData, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-
+    const response = await API.post("/jobs/add", jobData);
     return response.data;
   } catch (error) {
-    console.error("Error adding job:", error);
+    console.log("Add Job Error:", error);
     throw error;
   }
 };
 
-/* ===========================
-   DELETE JOB
-=========================== */
-export const deleteJob = async (jobId) => {
+// Apply for Job
+export const applyJob = async (jobId) => {
   try {
-    const token = localStorage.getItem("token");
-
-    const response = await API.delete(`/jobs/${jobId}`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-
+    const response = await API.post(`/jobs/apply/${jobId}`);
     return response.data;
   } catch (error) {
-    console.error("Error deleting job:", error);
+    console.log("Apply Job Error:", error);
+    throw error;
+  }
+};
+
+// Delete Job
+export const deleteJob = async (jobId) => {
+  try {
+    const response = await API.delete(`/jobs/${jobId}`);
+    return response.data;
+  } catch (error) {
+    console.log("Delete Job Error:", error);
     throw error;
   }
 };

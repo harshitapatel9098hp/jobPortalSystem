@@ -1,7 +1,17 @@
-import { data } from "react-router-dom";
 import API from "./api";
 
-// 🔐 Login API
+// Register User
+export const registerUser = async (userData) => {
+  try {
+    const response = await API.post("/api/auth/register", userData);
+    return response.data;
+  } catch (error) {
+    console.log("Register Error:", error);
+    throw error;
+  }
+};
+
+// Login User
 export const loginUser = async (loginData) => {
   try {
     const response = await API.post("/auth/login", loginData);
@@ -11,21 +21,12 @@ export const loginUser = async (loginData) => {
 
     return response.data;
   } catch (error) {
-    throw error.response?.data || "Login failed";
+    console.log("Login Error:", error);
+    throw error;
   }
 };
 
-// 📝 Register API (ADD THIS)
-export const registerUser = async (registerData) => {
-  try {
-    const response = await API.post("/register", data);
-    return response.data;
-  } catch (error) {
-    throw error.response?.data || "Registration failed";
-  }
-};
-
-// 🚪 Logout (Bonus)
+// Logout User
 export const logoutUser = () => {
   localStorage.removeItem("token");
 };

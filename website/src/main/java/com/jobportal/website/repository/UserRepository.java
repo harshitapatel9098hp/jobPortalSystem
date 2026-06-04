@@ -1,13 +1,16 @@
 package com.jobportal.website.repository;
 
-
-import org.springframework.data.jpa.repository.JpaRepository;
-import com.jobportal.website.model.User;
-
 import java.util.Optional;
 
-public interface UserRepository extends JpaRepository<User,Long> {
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.jobportal.website.model.User;
+
+@Repository
+public interface UserRepository extends JpaRepository<User, Long> {
 
     Optional<User> findByEmail(String email);
 
+    boolean existsByEmail(String email);
 }

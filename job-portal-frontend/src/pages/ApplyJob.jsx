@@ -1,37 +1,22 @@
-import { useEffect,useState } from "react";
-import { getAllJobs } from "../services/jobService";
-import JobCard from "../components/JobCard";
+import "./ApplyJob.css";
 
-function Jobs(){
+function ApplyJob() {
+  return (
+    <div className="apply-container">
+      <div className="apply-card">
 
-  const[jobs,setJobs] = useState([]);
+        <h2>Apply For Job</h2>
 
-  useEffect(()=>{
+        <input placeholder="Full Name" />
+        <input placeholder="Email" />
 
-    getAllJobs().then(res=>{
+        <textarea placeholder="Why should we hire you?"></textarea>
 
-      setJobs(res.data);
+        <button>Submit Application</button>
 
-    });
-
-  },[]);
-
-  return(
-
-    <div>
-
-      <h2>Available Jobs</h2>
-
-      {jobs.map(job => (
-
-        <JobCard key={job.id} job={job}/>
-
-      ))}
-
+      </div>
     </div>
-
   );
-
 }
 
-export default Jobs;
+export default ApplyJob;

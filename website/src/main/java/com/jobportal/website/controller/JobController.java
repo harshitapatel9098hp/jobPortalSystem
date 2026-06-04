@@ -1,66 +1,74 @@
 package com.jobportal.website.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+
 import org.springframework.web.bind.annotation.*;
 
-import com.jobportal.website.dto.JobDto;
+import com.jobportal.website.dto.JobRequest;
+import com.jobportal.website.model.Job;
 import com.jobportal.website.service.JobService;
 
-import java.util.List;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/jobs")
+
+@RequiredArgsConstructor
 public class JobController {
 
-    @Autowired
-    private JobService jobService;
+    private final JobService jobService;
 
-    // Add a new job
-  @PostMapping("/add")
-public JobDto addJob(@RequestBody JobDto jobDto) {
 
-    return jobService.addJob(jobDto);
+    /* CREATE JOB */
 
+   @PostMapping
+public ResponseEntity<Job> addJob(
+        @RequestBody JobRequest request) {
+
+    return new ResponseEntity<>(
+
+            jobService.addJob(request),
+
+            HttpStatus.CREATED
+    );
 }
 
-    // Get all jobs
-   @GetMapping("/jobs")
-public List<JobDto> getAllJobs() {
+    /* GET ALL JOBS */
 
-    return jobService.getAllJobs();
+    @GetMapping
+    public ResponseEntity<List<Job>> getAllJobs() {
 
-}
-
-    // Get job by ID
-    @GetMapping("/{id}")
-public JobDto getJobById(@PathVariable Long id) {
-
-    return jobService.getJobById(id);
-
-}
-
-    // Update job
-   @PutMapping("/{id}")
-public JobDto updateJob(@PathVariable Long id, @RequestBody JobDto jobDto) {
-
-    return jobService.updateJob(id, jobDto);
-
-}
-
-    // Delete job
-    @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteJob(@PathVariable Long id) {
-        jobService.deleteJob(id);
-        return ResponseEntity.ok("Job deleted successfully");
+        return ResponseEntity.ok(
+                jobService.getAllJobs()
+        );
     }
 
-    // Search jobs by title
-   @GetMapping("/search")
-public List<JobDto> searchJobs(@RequestParam String keyword) {
 
-    return jobService.searchJobs(keyword);
+    /* GET JOB BY ID */
 
+    @GetMapping("/{id}")
+    public ResponseEntity<Job> getJobById(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(
+                jobService.getJobById(id)
+        );
+    }
+
+
+    /* DELETE JOB */
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteJob(
+            @PathVariable Long id) {
+
+        jobService.deleteJob(id);
+
+        return ResponseEntity.ok(
+                "Job deleted successfully"
+        );
+    }
 }
-}
-

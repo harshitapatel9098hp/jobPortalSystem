@@ -1,20 +1,17 @@
 package com.jobportal.website.service;
 
 import java.util.List;
-import com.jobportal.website.dto.JobDto;
 
+import com.jobportal.website.dto.JobRequest;
+import com.jobportal.website.model.Job;
 
 public interface JobService {
- 
-    List<JobDto> getAllJobs();
 
-    JobDto addJob(JobDto jobDto);
+    Job addJob(JobRequest request);
 
-    JobDto getJobById(Long id);
+    List<Job> getAllJobs();
 
-    JobDto updateJob(Long id, JobDto jobDto);
+    Job getJobById(Long id);
 
     void deleteJob(Long id);
-
-    List<JobDto> searchJobs(String keyword);
 }

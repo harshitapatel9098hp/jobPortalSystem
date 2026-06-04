@@ -1,38 +1,14 @@
-import { Link } from "react-router-dom";
-import "./Home.css";
+import Navbar from "../components/Navbar";
+import HeroSection from "../components/HeroSection";
+import StatsSection from "../components/StatsSection";
 
-function Home(){
-
-  return(
-
-    <div className="home-container">
-
-      <div className="home-card">
-
-        <h1>🚀 Find Your Dream Job</h1>
-
-        <p>
-          Explore thousands of opportunities and take the next step in your career
-        </p>
-
-        <div className="home-buttons">
-
-          <Link to="/jobs">
-            <button className="browse-btn">Browse Jobs</button>
-          </Link>
-
-          <Link to="/register">
-            <button className="start-btn">Get Started</button>
-          </Link>
-
-        </div>
-
-      </div>
-
+const Home = () => {
+  return (
+    <div style={{ background: "#020617", color: "#fff", minHeight: "100vh" }}>
+      <Navbar />
+      <HeroSection />
     </div>
-
   );
-
-}
+};
 
 export default Home;

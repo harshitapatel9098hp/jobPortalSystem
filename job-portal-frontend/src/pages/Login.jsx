@@ -1,34 +1,86 @@
-import { useState } from "react";
-import API from "../services/api";
 import "./Auth.css";
+import axios from "axios";
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 function Login() {
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
-  const login = async () => {
+  const [loginData, setLoginData] = useState({
+    email: "",
+    password: ""
+  });
 
-    const res = await API.post("/login", {
-      email,
-      password
-    });
+  const loginUser = async () => {
 
-    localStorage.setItem("token", res.data);
-    alert("Login successful");
+    try {
+
+      const response = await axios.post(
+        "http://localhost:8080/api/auth/login",
+        loginData
+      );
+
+      console.log(response.data);
+
+      // save jwt token
+      localStorage.setItem(
+        "token",
+        response.data.token
+      );
+
+      alert("Login Successful");
+
+      navigate("/");
+
+    } catch (error) {
+
+      console.log(error);
+
+      alert("Invalid Email or Password");
+    }
   };
 
   return (
+
     <div className="auth-container">
 
-      <div className="auth-card">
+      <div className="auth-box">
 
-        <h2>Login</h2>
+        <h1>Login</h1>
 
-        <input placeholder="Email" onChange={(e)=>setEmail(e.target.value)} />
-        <input type="password" placeholder="Password" onChange={(e)=>setPassword(e.target.value)} />
+        <input
+          type="email"
+          placeholder="Enter Email"
+          onChange={(e) =>
+            setLoginData({
+              ...loginData,
+              email: e.target.value
+            })
+          }
+        />
 
-        <button onClick={login}>Login</button>
+        <input
+          type="password"
+          placeholder="Enter Password"
+          onChange={(e) =>
+            setLoginData({
+              ...loginData,
+              password: e.target.value
+            })
+          }
+        />
+
+        <button onClick={loginUser}>
+          Login
+        </button>
+
+        <p>
+          Don't have an account?
+          <Link to="/register">
+            Join Now
+          </Link>
+        </p>
 
       </div>
 

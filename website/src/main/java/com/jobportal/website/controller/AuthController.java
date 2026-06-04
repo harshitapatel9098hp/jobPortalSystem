@@ -1,70 +1,47 @@
 package com.jobportal.website.controller;
 
-import org.springframework.web.bind.annotation.*;
-import org.springframework.http.*;
-import org.springframework.security.authentication.*;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 
-import com.jobportal.website.dto.LoginDto;
-import com.jobportal.website.model.User;
-import com.jobportal.website.repository.UserRepository;
-import com.jobportal.website.security.JWTUtil;
-import com.jobportal.website.serviceimpl.UserDetailsServiceImpl;
+import org.springframework.web.bind.annotation.*;
+
+import com.jobportal.website.dto.AuthResponse;
+import com.jobportal.website.dto.LoginRequest;
+import com.jobportal.website.dto.RegisterRequest;
+import com.jobportal.website.service.AuthService;
+
+import lombok.RequiredArgsConstructor;
 
 @RestController
+@RequestMapping("/api/auth")
+
+@RequiredArgsConstructor
 public class AuthController {
 
-    private final AuthenticationManager authenticationManager;
-    private final JWTUtil jwtUtil;
-    private final UserDetailsServiceImpl userDetailsService;
-    private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
+    private final AuthService authService;
 
-    public AuthController(AuthenticationManager authenticationManager,
-                          JWTUtil jwtUtil,
-                          UserDetailsServiceImpl userDetailsService,
-                          UserRepository userRepository,
-                          PasswordEncoder passwordEncoder) {
-        this.authenticationManager = authenticationManager;
-        this.jwtUtil = jwtUtil;
-        this.userDetailsService = userDetailsService;
-        this.userRepository = userRepository;
-        this.passwordEncoder = passwordEncoder;
-    }
+
+    /* REGISTER */
 
     @PostMapping("/register")
-    public ResponseEntity<?> registerUser(@RequestBody User user) {
-        if (userRepository.findByEmail(user.getEmail()).isPresent()) {
-            return ResponseEntity.badRequest().body("Email already registered");
-        }
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
-        userRepository.save(user);
-        return ResponseEntity.ok("User registered successfully");
-    }
-@PostMapping("/login")
-public ResponseEntity<?> loginUser(@RequestBody LoginDto loginDto) {
+    public ResponseEntity<AuthResponse> register(
+            @RequestBody RegisterRequest request) {
 
-    try {
-
-        var authToken = new UsernamePasswordAuthenticationToken(
-                loginDto.getEmail(),
-                loginDto.getPassword());
-
-        var authentication = authenticationManager.authenticate(authToken);
-
-        UserDetails userDetails = (UserDetails) authentication.getPrincipal();
-
-       String token = jwtUtil.generateToken(userDetails.getUsername());
-
-        return ResponseEntity.ok(token);
-
-    } catch (BadCredentialsException e) {
-
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                .body("Invalid Credentials");
-
+        return new ResponseEntity<>(
+                authService.register(request),
+                HttpStatus.CREATED
+        );
     }
 
-}
+
+    /* LOGIN */
+
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> login(
+            @RequestBody LoginRequest request) {
+
+        return ResponseEntity.ok(
+                authService.login(request)
+        );
+    }
 }

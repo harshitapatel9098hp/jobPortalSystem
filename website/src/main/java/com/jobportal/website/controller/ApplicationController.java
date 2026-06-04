@@ -1,42 +1,64 @@
 package com.jobportal.website.controller;
 
-
 import java.util.List;
+
+import org.springframework.http.ResponseEntity;
 
 import org.springframework.web.bind.annotation.*;
 
-import lombok.RequiredArgsConstructor;
-import com.jobportal.website.dto.ApplicationDto;
+import com.jobportal.website.model.Application;
 import com.jobportal.website.service.ApplicationService;
+
+import lombok.RequiredArgsConstructor;
+
 @RestController
-@RequestMapping("/applications")
+@RequestMapping("/api/applications")
+
 @RequiredArgsConstructor
 public class ApplicationController {
 
     private final ApplicationService applicationService;
 
-    // Apply for a Job
+
+    /* APPLY JOB */
+
     @PostMapping("/apply")
-    public ApplicationDto applyJob(@RequestBody ApplicationDto dto) {
+    public ResponseEntity<Application> applyJob(
 
-        return applicationService.applyJob(dto);
+            @RequestParam Long userId,
 
+            @RequestParam Long jobId) {
+
+        return ResponseEntity.ok(
+                applicationService.applyJob(userId, jobId)
+        );
     }
 
-    // Get All Applications
-    @GetMapping
-    public List<ApplicationDto> getAllApplications() {
 
-        return applicationService.getAllApplications();
+    /* GET USER APPLICATIONS */
 
-    }
-
-    // Get Applications by User
     @GetMapping("/user/{userId}")
-    public List<ApplicationDto> getApplicationsByUser(@PathVariable Long userId) {
+    public ResponseEntity<List<Application>>
+    getApplicationsByUser(
+            @PathVariable Long userId) {
 
-        return applicationService.getApplicationsByUser(userId);
-
+        return ResponseEntity.ok(
+                applicationService
+                        .getApplicationsByUser(userId)
+        );
     }
 
+
+    /* GET JOB APPLICATIONS */
+
+    @GetMapping("/job/{jobId}")
+    public ResponseEntity<List<Application>>
+    getApplicationsByJob(
+            @PathVariable Long jobId) {
+
+        return ResponseEntity.ok(
+                applicationService
+                        .getApplicationsByJob(jobId)
+        );
+    }
 }

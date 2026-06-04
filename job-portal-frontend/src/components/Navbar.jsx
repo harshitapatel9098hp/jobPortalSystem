@@ -1,85 +1,69 @@
-import { Link, useNavigate, useLocation } from "react-router-dom";
 import "./Navbar.css";
+import { Link } from "react-router-dom";
 
-function Navbar() {
-
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const token = localStorage.getItem("token");
-
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    navigate("/login");
-  };
-
+const Navbar = () => {
   return (
-
     <nav className="navbar">
 
+      {/* Logo */}
       <div className="logo">
-        JobPortal
+        <span>Job</span>Portal
       </div>
 
+      {/* Navigation Links */}
       <ul className="nav-links">
 
         <li>
-          <Link 
-            to="/" 
-            className={location.pathname === "/" ? "active" : ""}
-          >
+          <Link to="/" className="active">
             Home
           </Link>
         </li>
 
         <li>
-          <Link 
-            to="/jobs" 
-            className={location.pathname === "/jobs" ? "active" : ""}
-          >
+          <Link to="/jobs">
             Jobs
           </Link>
         </li>
 
         <li>
-          <Link 
-            to="/admin" 
-            className={location.pathname === "/admin" ? "active" : ""}
-          >
-            Admin
+          <Link to="/companies">
+            Companies
+          </Link>
+        </li>
+
+        <li>
+          <Link to="/about">
+            About
+          </Link>
+        </li>
+
+        <li>
+          <Link to="/contact">
+            Contact
           </Link>
         </li>
 
       </ul>
 
-      <div className="auth-buttons">
+      {/* Buttons */}
+<div className="nav-buttons">
 
-        {!token ? (
-          <>
-            <Link to="/login">
-              <button className="login-btn">
-                Login
-              </button>
-            </Link>
+  <Link to="/login">
+    <button className="login-btn">
+      Login
+    </button>
+  </Link>
 
-            <Link to="/register">
-              <button className="register-btn">
-                Register
-              </button>
-            </Link>
-          </>
-        ) : (
-          <button className="register-btn" onClick={handleLogout}>
-            Logout
-          </button>
-        )}
+  <Link to="/register">
+    <button className="register-btn">
+      Register
+    </button>
+  </Link>
 
-      </div>
+</div>
 
     </nav>
-
   );
-
-}
+};
 
 export default Navbar;

@@ -1,79 +1,47 @@
-import { useEffect, useState } from "react";
-import API from "../services/api";
 import "./AdminDashboard.css";
 
-function AdminDashboard() {
-
-  const [users, setUsers] = useState([]);
-  const [jobs, setJobs] = useState([]);
-
-  useEffect(() => {
-
-    API.get("/admin/users")
-      .then(res => setUsers(res.data))
-      .catch(() => setUsers([]));
-
-    API.get("/admin/jobs")
-      .then(res => setJobs(res.data))
-      .catch(() => setJobs([]));
-
-  }, []);
-
+const AdminDashboard = () => {
   return (
+    <div className="admin-dashboard">
+      <aside className="sidebar">
+        <h2>JobPortal</h2>
 
-    <div className="admin-container">
+        <ul>
+          <li>Dashboard</li>
+          <li>Users</li>
+          <li>Jobs</li>
+          <li>Companies</li>
+          <li>Analytics</li>
+        </ul>
+      </aside>
 
-      <div className="admin-header">
-        <h2 className="admin-title">🚀 Admin Dashboard</h2>
-        <p className="admin-subtitle">Manage Users and Jobs Easily</p>
-      </div>
+      <main className="dashboard-content">
+        <h1>Admin Analytics Dashboard</h1>
 
-      <div className="admin-sections">
-
-        {/* USERS */}
-        <div className="admin-card">
-
-          <h3>👥 Users <span className="count">{users.length}</span></h3>
-
-          <div className="admin-list">
-            {users.length === 0 ? (
-              <p className="empty">No users found</p>
-            ) : (
-              users.map(user => (
-                <p key={user.id} className="admin-item">
-                  👤 {user.name}
-                </p>
-              ))
-            )}
+        <div className="stats-grid">
+          <div className="stat-card">
+            <h2>12K+</h2>
+            <p>Total Jobs</p>
           </div>
 
-        </div>
-
-        {/* JOBS */}
-        <div className="admin-card">
-
-          <h3>💼 Jobs <span className="count">{jobs.length}</span></h3>
-
-          <div className="admin-list">
-            {jobs.length === 0 ? (
-              <p className="empty">No jobs found</p>
-            ) : (
-              jobs.map(job => (
-                <p key={job.id} className="admin-item">
-                  💼 {job.title}
-                </p>
-              ))
-            )}
+          <div className="stat-card">
+            <h2>8K+</h2>
+            <p>Companies</p>
           </div>
 
+          <div className="stat-card">
+            <h2>25K+</h2>
+            <p>Applications</p>
+          </div>
+
+          <div className="stat-card">
+            <h2>15K+</h2>
+            <p>Users</p>
+          </div>
         </div>
-
-      </div>
-
+      </main>
     </div>
-
   );
-
-}
+};
 
 export default AdminDashboard;

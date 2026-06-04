@@ -1,32 +1,28 @@
-import { Link } from "react-router-dom";
 import "./JobCard.css";
 
-function JobCard({ job }) {
+const JobCard = ({ title, company, location, salary }) => {
   return (
     <div className="job-card">
+      <div className="job-top">
+        <div className="company-logo">
+          {company.charAt(0)}
+        </div>
 
-      <div className="job-header">
-        <h2 className="job-title">{job.title}</h2>
-        <span className="company">{job.company}</span>
+        <span className="job-type">Full Time</span>
       </div>
 
-      <div className="job-tags">
-        <span className="tag">📍 {job.location}</span>
-        <span className="tag salary">💰 ₹{job.salary}</span>
+      <h2>{title}</h2>
+
+      <p>{company}</p>
+
+      <div className="job-bottom">
+        <span>{location}</span>
+        <span>{salary}</span>
       </div>
 
-      <p className="description">
-        {job.description.length > 100
-          ? job.description.substring(0, 100) + "..."
-          : job.description}
-      </p>
-
-      <Link to={`/apply/${job.id}`}>
-        <button className="apply-btn">Apply Now</button>
-      </Link>
-
+      <button>Apply Now</button>
     </div>
   );
-}
+};
 
 export default JobCard;

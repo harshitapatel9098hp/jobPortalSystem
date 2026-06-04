@@ -1,27 +1,42 @@
-import { useState } from "react";
-import { registerUser } from "../services/AuthService";
 import "./Auth.css";
+import { useState } from "react";
+import axios from "axios";
+import {
+  Link,
+  useNavigate
+} from "react-router-dom";
 
 function Register() {
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
-  const handleRegister = async () => {
+  const [user, setUser] = useState({
+    name: "",
+    email: "",
+    password: "",
+    role: "USER"
+  });
+
+  const registerUser = async () => {
 
     try {
-      const response = await registerUser({
-        name,
-        email,
-        password
-      });
 
-      alert("User Registered Successfully");
+      const response = await axios.post(
+        "http://localhost:8080/api/auth/register",
+        user
+      );
+
       console.log(response.data);
 
+      alert("Registration Successful");
+
+      // navigate to login page
+      navigate("/login");
+
     } catch (error) {
-      console.error(error);
+
+      console.log(error);
+
       alert("Registration Failed");
     }
   };
@@ -30,22 +45,58 @@ function Register() {
 
     <div className="auth-container">
 
-      <div className="auth-card">
+      <div className="auth-box">
 
-        <h2>Register</h2>
+        <h1>Create Account</h1>
 
-        <input type="text" placeholder="Name" value={name} onChange={(e)=>setName(e.target.value)} />
-        <input type="email" placeholder="Email" value={email} onChange={(e)=>setEmail(e.target.value)} />
-        <input type="password" placeholder="Password" value={password} onChange={(e)=>setPassword(e.target.value)} />
+        <input
+          type="text"
+          placeholder="Enter Name"
+          onChange={(e) =>
+            setUser({
+              ...user,
+              name: e.target.value
+            })
+          }
+        />
 
-        <button onClick={handleRegister}>Register</button>
+        <input
+          type="email"
+          placeholder="Enter Email"
+          onChange={(e) =>
+            setUser({
+              ...user,
+              email: e.target.value
+            })
+          }
+        />
+
+        <input
+          type="password"
+          placeholder="Enter Password"
+          onChange={(e) =>
+            setUser({
+              ...user,
+              password: e.target.value
+            })
+          }
+        />
+
+        <button onClick={registerUser}>
+          Register
+        </button>
+
+        <p>
+          Already have an account?
+          <Link to="/login">
+            Sign In
+          </Link>
+        </p>
 
       </div>
 
     </div>
-
   );
-
 }
 
 export default Register;

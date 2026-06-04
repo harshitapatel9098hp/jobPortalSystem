@@ -1,18 +1,28 @@
 .jobs-container {
   padding: 40px;
-  background: #f8fafc;
+  background: #f3f2ef;
   min-height: 100vh;
 }
 
-.jobs-title {
-  text-align: center;
-  font-size: 28px;
-  margin-bottom: 30px;
-  color: #0f172a;
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
 }
 
-.jobs-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+.job-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+}
+
+.job-card button {
+  margin-top: 10px;
+  background: #0a66c2;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
 }

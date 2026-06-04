@@ -4,7 +4,7 @@ package com.jobportal.website.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
-public class LoginDto {
+public class LoginRequest {
 
     @Email(message = "Invalid email format")
     @NotBlank(message = "Email is required")
@@ -13,10 +13,10 @@ public class LoginDto {
     @NotBlank(message = "Password is required")
     private String password;
 
-    public LoginDto() {
+    public LoginRequest() {
     }
 
-    public LoginDto(String email, String password) {
+    public LoginRequest(String email, String password) {
         this.email = email;
         this.password = password;
     }

@@ -1,0 +1,17 @@
+.sidebar {
+  width: 220px;
+  height: 100vh;
+  background: #0a66c2;
+  color: white;
+  padding: 20px;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin-top: 20px;
+}
+
+.sidebar li {
+  margin: 15px 0;
+  cursor: pointer;
+}
